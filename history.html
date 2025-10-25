@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz History - AI Quiz Taker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <button id="backBtn" class="btn btn-outline" aria-label="Go back to previous page">← Back</button>
+            <h1>📊 Quiz History</h1>
+        </header>
+
+        <main class="history-content">
+            <div class="stats-dashboard">
+                <div class="stat-card">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-info">
+                        <h3 id="totalQuizzes">0</h3>
+                        <p>Total Quizzes</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-info">
+                        <h3 id="averageScore">0%</h3>
+                        <p>Average Score</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-info">
+                        <h3 id="currentStreak">0</h3>
+                        <p>Current Streak</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-info">
+                        <h3 id="bestScore">0%</h3>
+                        <p>Best Score</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="history-controls">
+                <div class="filter-section">
+                    <label for="typeFilter" class="sr-only">Filter by quiz type</label>
+                    <select id="typeFilter" aria-label="Filter by quiz type">
+                        <option value="all">All Types</option>
+                        <option value="mcq">MCQ</option>
+                        <option value="open-ended">Open-ended</option>
+                    </select>
+                    <label for="scoreFilter" class="sr-only">Filter by score</label>
+                    <select id="scoreFilter" aria-label="Filter by score">
+                        <option value="all">All Scores</option>
+                        <option value="pass">Pass (90%+)</option>
+                        <option value="average">Average (80-90%)</option>
+                        <option value="fail">Fail (<80%)</option>
+                    </select>
+                </div>
+                <button id="clearHistory" class="btn btn-danger" aria-label="Clear all quiz history">🗑️ Clear History</button>
+            </div>
+
+            <div class="history-list">
+                <div id="historyList" class="quiz-list">
+                    <!-- Quiz history items will be displayed here -->
+                </div>
+                <div id="emptyHistory" class="empty-state" style="display: none;">
+                    <div class="empty-icon">📝</div>
+                    <h3>No quizzes yet</h3>
+                    <p>Start your first quiz to see your progress here!</p>
+                    <button id="startFirstQuiz" class="btn btn-primary">Start Quiz</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Quiz Details Modal -->
+    <div id="quizDetailsModal" class="modal" role="dialog" aria-labelledby="modalQuizTitle" aria-hidden="true">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h2 id="modalQuizTitle">Quiz Details</h2>
+                <button id="closeDetails" class="btn btn-outline" aria-label="Close quiz details">✕</button>
+            </div>
+            <div class="modal-body">
+                <div id="quizDetailsContent">
+                    <!-- Quiz details will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="storage.js"></script>
+    <script src="gamification.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+

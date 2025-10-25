@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taking Quiz - AI Quiz Taker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body role="main">
+    <div class="container">
+        <header>
+            <div class="quiz-header">
+                <div class="quiz-info">
+                    <h1 id="quizTitle">Quiz in Progress</h1>
+                    <div class="quiz-meta">
+                        <span id="quizType" class="type-badge">MCQ</span>
+                        <span id="quizDifficulty" class="difficulty-badge">Medium</span>
+                    </div>
+                </div>
+                <div class="progress-section">
+                    <div class="progress-bar">
+                        <div id="progressFill" class="progress-fill"></div>
+                    </div>
+                    <span id="progressText">Question 1 of 5</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="quiz-content">
+            <div id="questionContainer" class="question-container">
+                <!-- Questions will be dynamically loaded here -->
+            </div>
+
+            <div class="quiz-actions">
+                <button id="prevBtn" class="btn btn-outline" disabled aria-label="Go to previous question">← Previous</button>
+                <button id="nextBtn" class="btn btn-primary" aria-label="Go to next question">Next →</button>
+                <button id="submitBtn" class="btn btn-success" style="display: none;" aria-label="Submit quiz for grading">Submit Quiz</button>
+            </div>
+        </main>
+
+        <div class="quiz-sidebar">
+            <div class="question-nav">
+                <h3>Questions</h3>
+                <div id="questionNav" class="question-nav-grid">
+                    <!-- Question navigation will be generated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="storage.js"></script>
+    <script src="gemini-api.js"></script>
+    <script src="gamification.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+

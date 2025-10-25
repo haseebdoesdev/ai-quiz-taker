@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Setup - AI Quiz Taker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <button id="backBtn" class="btn btn-outline" aria-label="Go back to previous page">← Back</button>
+            <h1>📝 Create New Quiz</h1>
+        </header>
+
+        <main class="quiz-setup">
+            <form id="quizSetupForm" aria-label="Quiz setup form">
+                <div class="form-group">
+                    <label for="contentInput">📄 Content to Quiz On</label>
+                    <textarea 
+                        id="contentInput" 
+                        placeholder="Paste your text content here (articles, notes, documents, etc.)"
+                        required
+                        maxlength="50000"
+                        aria-required="true"
+                        aria-describedby="charCounter"
+                    ></textarea>
+                    <div id="charCounter" class="char-counter">0 / 50,000 characters</div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="quizType">🎯 Quiz Type</label>
+                        <select id="quizType" required aria-required="true">
+                            <option value="mcq">Multiple Choice Questions</option>
+                            <option value="open-ended">Open-ended Questions</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="difficulty">📊 Difficulty</label>
+                        <select id="difficulty" required aria-required="true">
+                            <option value="easy">Easy</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="questionCount">❓ Number of Questions</label>
+                    <div class="question-count-options" role="radiogroup" aria-label="Number of questions">
+                        <label class="radio-option">
+                            <input type="radio" name="questionCount" value="auto" checked aria-label="Automatic question count">
+                            <span>Auto (AI decides)</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="questionCount" value="custom" aria-label="Custom question count">
+                            <span>Custom:</span>
+                            <input type="number" id="customCount" min="1" max="20" value="5" disabled aria-label="Number of questions (1-20)">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="generateQuizBtn" class="btn btn-primary">
+                        <span class="btn-text">Generate Quiz</span>
+                        <span class="btn-loading" style="display: none;">🔄 Generating...</span>
+                    </button>
+                </div>
+            </form>
+
+            <div id="generationStatus" class="status-message" style="display: none;">
+                <div class="loading-spinner"></div>
+                <p>AI is analyzing your content and generating questions...</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="storage.js"></script>
+    <script src="gemini-api.js"></script>
+    <script src="gamification.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+

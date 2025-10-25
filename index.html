@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Quiz Taker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧠 AI Quiz Taker</h1>
+            <p>Transform any content into interactive quizzes with AI-powered grading</p>
+        </header>
+
+        <main class="landing">
+            <div class="hero-section">
+                <div class="feature-cards">
+                    <div class="feature-card">
+                        <div class="icon">📝</div>
+                        <h3>MCQ Quizzes</h3>
+                        <p>Multiple choice questions with instant feedback</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">✍️</div>
+                        <h3>Open-ended</h3>
+                        <p>AI-graded essays and short answers</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">🏆</div>
+                        <h3>Gamified</h3>
+                        <p>Achievements, streaks, and progress tracking</p>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="startQuizBtn" class="btn btn-primary">Start New Quiz</button>
+                    <button id="viewHistoryBtn" class="btn btn-secondary">View History</button>
+                    <button id="settingsBtn" class="btn btn-outline">Settings</button>
+                </div>
+            </div>
+        </main>
+
+        <nav class="bottom-nav">
+            <button class="nav-btn active" data-page="home">
+                <span class="icon">🏠</span>
+                <span>Home</span>
+            </button>
+            <button class="nav-btn" data-page="history">
+                <span class="icon">📊</span>
+                <span>History</span>
+            </button>
+            <button class="nav-btn" data-page="settings">
+                <span class="icon">⚙️</span>
+                <span>Settings</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- API Key Modal -->
+    <div id="apiKeyModal" class="modal" role="dialog" aria-labelledby="apiKeyModalTitle" aria-hidden="true">
+        <div class="modal-content">
+            <h2 id="apiKeyModalTitle">🔑 API Key Required</h2>
+            <p>Please enter your Gemini API key to start using the quiz taker.</p>
+            <label for="apiKeyInput" class="sr-only">API Key</label>
+            <input type="password" id="apiKeyInput" placeholder="Enter your Gemini API key" aria-required="true">
+            <div class="modal-actions">
+                <button id="saveApiKey" class="btn btn-primary" aria-label="Save API key and continue">Save & Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal" role="dialog" aria-labelledby="settingsModalTitle" aria-hidden="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="settingsModalTitle">⚙️ Settings</h2>
+                <button class="btn btn-outline" onclick="app.hideModal('settingsModal')" aria-label="Close settings">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="settingsApiKeyInput">Gemini API Key</label>
+                    <input type="password" id="settingsApiKeyInput" placeholder="Enter your API key" aria-required="true">
+                    <small style="color: #666; display: block; margin-top: 5px;">
+                        Get your API key from <a href="https://makersuite.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>
+                    </small>
+                </div>
+                
+                <div class="settings-section" style="margin-top: 25px;">
+                    <h3>Data Management</h3>
+                    <div class="settings-actions" style="display: flex; flex-direction: column; gap: 10px; margin-top: 15px;">
+                        <button id="exportData" class="btn btn-secondary" style="justify-content: center;" aria-label="Export all quiz data">
+                            📥 Export Data
+                        </button>
+                        <button id="importData" class="btn btn-secondary" style="justify-content: center;" aria-label="Import quiz data from file">
+                            📤 Import Data
+                        </button>
+                        <input type="file" id="importFile" accept=".json" style="display: none;" aria-label="Select file to import">
+                        <button id="clearAllData" class="btn btn-danger" style="justify-content: center;" aria-label="Clear all data">
+                            🗑️ Clear All Data
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button id="saveSettings" class="btn btn-primary" aria-label="Save settings">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="storage.js"></script>
+    <script src="gemini-api.js"></script>
+    <script src="gamification.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+

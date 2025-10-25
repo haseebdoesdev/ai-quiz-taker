@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Results - AI Quiz Taker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body role="main">
+    <div class="container">
+        <header>
+            <h1>🎉 Quiz Complete!</h1>
+        </header>
+
+        <main class="results-content">
+            <div class="score-section">
+                <div id="scoreDisplay" class="score-display">
+                    <div class="score-circle">
+                        <span id="scorePercentage">85%</span>
+                    </div>
+                    <div class="score-details">
+                        <h2 id="scoreStatus">Average</h2>
+                        <p id="scoreDescription">Good job! You're on the right track.</p>
+                    </div>
+                </div>
+
+                <div id="achievements" class="achievements-section">
+                    <!-- Achievements will be displayed here -->
+                </div>
+            </div>
+
+            <div class="results-breakdown">
+                <h3>📊 Detailed Results</h3>
+                <div id="questionResults" class="question-results">
+                    <!-- Individual question results will be displayed here -->
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button id="retryBtn" class="btn btn-primary" aria-label="Retry this quiz">🔄 Retry Quiz</button>
+                <button id="reviewBtn" class="btn btn-secondary" aria-label="Review all answers">📖 Review Answers</button>
+                <button id="newQuizBtn" class="btn btn-outline" aria-label="Create a new quiz">➕ New Quiz</button>
+                <button id="homeBtn" class="btn btn-outline" aria-label="Go to home page">🏠 Home</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Review Modal -->
+    <div id="reviewModal" class="modal" role="dialog" aria-labelledby="reviewModalTitle" aria-hidden="true">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h2 id="reviewModalTitle">📖 Quiz Review</h2>
+                <button id="closeReview" class="btn btn-outline" aria-label="Close review">✕</button>
+            </div>
+            <div class="modal-body">
+                <div id="reviewContent">
+                    <!-- Review content will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="storage.js"></script>
+    <script src="gamification.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+
